@@ -1,164 +1,894 @@
-:root {
-  --bg: #ffffff;
-  --muted: #6b7280;
-  --accent: #0f4c81; /* navy */
-  --accent-2: #1f6f9b;
-  --card: #f8fafc;
-  --radius: 10px;
-  --maxw: 980px;
-  --gap: 16px;
-  --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-}
+
+/* =========================================
+   GLOBAL SETTINGS
+========================================= */
 
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  font-family: var(--sans);
-  background: var(--bg);
-  color: #0b1220;
-  -webkit-font-smoothing: antialiased;
-  padding: 24px;
+html {
+  scroll-behavior: smooth;
 }
 
-/* Navigation header */
+body {
+  background: #ffffff;
+  color: #263b37;
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  transition: 0.3s ease;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
 .header {
+  max-width: 1350px;
+  margin: auto;
+  padding: 28px 6%;
   display: flex;
-  justify-content: flex-end; /* Moves Home, CV, Publications to the right */
+  justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  padding: 18px;
-  border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: 0 6px 18px rgba(15, 20, 30, 0.03);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  color: #153f36;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav {
+  display: flex;
+  gap: 35px;
 }
 
 .nav a {
-  color: var(--accent);
   text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
-  margin-left: 18px;
+  color: #68716e;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: 0.3s;
 }
 
 .nav a:hover,
 .nav a.active {
-  color: var(--accent-2);
+  color: #164c40;
 }
 
-/* -------- HERO SECTION -------- */
+
+/* =========================================
+   HOMEPAGE HERO
+========================================= */
+
 .hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center; /* center horizontally */
-  justify-content: center; /* center vertically */
-  text-align: center;
-  min-height: 80vh; /* fills most of page */
-  padding: 40px 20px;
-  border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(15, 76, 129, 0.03), rgba(31, 111, 155, 0.02));
+  max-width: 1350px;
+  margin: 20px auto 100px;
+  padding: 0 6%;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 60px;
+  align-items: center;
 }
 
-.hero-photo {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: 625px;
   object-fit: cover;
-  border: 2px solid var(--accent);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  margin-bottom: 16px;
+  border-radius: 38px 0 0 38px;
 }
 
-.hero h1 {
-  margin: 0;
-  font-size: 28px;
-  color: var(--accent);
-  font-weight: 700;
+.hero-content {
+  padding: 25px 0;
 }
 
-.hero .interests {
-  margin-top: 12px;
-  font-size: 16px;       /* adjust size as needed */
-  font-weight: 600;      /* semi-bold */
-  text-align: center;
-  line-height: 1.6;
-  color: #000000;        /* black text */
-  background: none;      /* remove gradient */
-  -webkit-background-clip: unset;
-  -webkit-text-fill-color: unset;
+.welcome {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #818b87;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 38px;
+}
+
+.welcome span {
+  height: 1px;
+  background: #d9dedb;
+  flex: 1;
+}
+
+.degree {
+  font-size: 16px;
+  letter-spacing: 5px;
+  color: #52645e;
+  margin-bottom: 0;
+}
+
+.hero-content h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(65px, 7vw, 105px);
+  line-height: 0.95;
+  letter-spacing: -3px;
+  color: #153f36;
+  margin-bottom: 35px;
+}
+
+.intro {
+  max-width: 540px;
+}
+
+.intro p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  line-height: 1.65;
+  color: #535c58;
 }
 
 
-/* Styled social links row (with icons and responsive alignment) */
+/* =========================================
+   SOCIAL PROFILES
+========================================= */
+
+.social-heading {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #89918e;
+  margin-top: 38px;
+  margin-bottom: 18px;
+}
+
 .social {
-  margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  gap: 12px 22px;
+}
+
+.social a {
+  text-decoration: none;
+  color: #244b41;
+  font-size: 12px;
+  transition: 0.3s;
+}
+
+.social a i {
+  margin-right: 6px;
+}
+
+.social a:hover {
+  color: #a17b50;
+}
+
+
+/* =========================================
+   RESEARCH OVERVIEW
+========================================= */
+
+.research-overview {
+  max-width: 950px;
+  margin: 0 auto 100px;
+  padding: 0 35px;
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #9a8062;
+  margin-bottom: 20px;
+}
+
+.research-overview h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  line-height: 1.1;
+  font-weight: 400;
+  color: #153f36;
+  margin-bottom: 25px;
+}
+
+.research-overview > p:not(.section-label) {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #68716e;
+  margin-bottom: 15px;
+}
+
+
+/* =========================================
+   PUBLICATIONS PAGE
+========================================= */
+
+.publications-page {
+  max-width: 1150px;
+  margin: 55px auto 100px;
+  padding: 0 6%;
+}
+
+/* Publications introduction */
+
+.publication-intro {
+  margin-bottom: 85px;
+  max-width: 750px;
+}
+
+.publication-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #9a8062;
+  margin-bottom: 20px;
+}
+
+.publication-intro h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(65px, 9vw, 100px);
+  font-weight: 300;
+  color: #153f36;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.publication-intro h1 span {
+  color: #b49a78;
+}
+
+.publication-description {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  line-height: 1.6;
+  color: #68716e;
+  max-width: 620px;
+}
+
+
+/* Publication sections */
+
+.publication-section {
+  margin-bottom: 90px;
+}
+
+.publication-heading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #dce2de;
+  padding-bottom: 20px;
+  margin-bottom: 10px;
+}
+
+.publication-heading span {
+  font-size: 11px;
+  color: #a38b6e;
+  letter-spacing: 2px;
+}
+
+.publication-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 39px;
+  font-weight: 400;
+  color: #153f36;
+}
+
+
+/* Individual publication entries */
+
+.publication-item {
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  gap: 15px;
+  padding: 27px 0;
+  border-bottom: 1px solid #eeeeeb;
+}
+
+.publication-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  color: #b5a58f;
+  padding-top: 1px;
+}
+
+.publication-content {
+  max-width: 850px;
+}
+
+.publication-authors {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #737c77;
+  margin-bottom: 7px;
+}
+
+.publication-authors strong {
+  color: #244b41;
+  font-weight: 600;
+}
+
+.publication-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  line-height: 1.4;
+  color: #263b37;
+  margin-bottom: 7px;
+}
+
+.publication-journal {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #89918d;
+  margin-bottom: 9px;
+}
+
+
+/* DOI links */
+
+.doi-link {
+  display: inline-block;
+  color: #386e5e;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  transition: 0.3s;
+}
+
+.doi-link span {
+  margin-left: 4px;
+}
+
+.doi-link:hover {
+  color: #a17b50;
+}
+
+
+/* Presentation labels */
+
+.presentation-type {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #55796b;
+  background: #eff4f0;
+  padding: 7px 10px;
+  margin-top: 4px;
+}
+
+.patent-section {
+  margin-bottom: 110px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer,
+.site-footer {
+  border-top: 1px solid #eeeeee;
+  padding: 25px;
+  text-align: center;
+  font-size: 11px;
+  color: #929a96;
+}
+
+
+/* =========================================
+   TABLET AND MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* Navigation */
+
+  .header {
+    padding: 20px 6%;
+  }
+
+  .nav {
+    gap: 13px;
+  }
+
+  .nav a {
+    font-size: 10px;
+  }
+
+
+  /* Homepage */
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 10px;
+    margin-bottom: 65px;
+  }
+
+  .hero-image img {
+    height: 420px;
+    border-radius: 25px 0 0 25px;
+  }
+
+  .hero-content {
+    padding: 0;
+  }
+
+  .welcome {
+    margin-bottom: 25px;
+    letter-spacing: 3px;
+  }
+
+  .hero-content h1 {
+    font-size: 75px;
+  }
+
+  .intro p {
+    font-size: 19px;
+  }
+
+
+  /* Research overview */
+
+  .research-overview {
+    padding: 0 6%;
+  }
+
+  .research-overview h2 {
+    font-size: 36px;
+  }
+
+
+  /* Publications */
+
+  .publications-page {
+    margin-top: 40px;
+    padding: 0 6%;
+  }
+
+  .publication-intro {
+    margin-bottom: 55px;
+  }
+
+  .publication-intro h1 {
+    font-size: 70px;
+  }
+
+  .publication-description {
+    font-size: 19px;
+  }
+
+  .publication-section {
+    margin-bottom: 65px;
+  }
+
+  .publication-heading h2 {
+    font-size: 32px;
+  }
+
+  .publication-item {
+    grid-template-columns: 35px 1fr;
+    gap: 10px;
+    padding: 23px 0;
+  }
+
+  .publication-title {
+    font-size: 21px;
+  }
+
+  .publication-authors {
+    font-size: 12px;
+  }
+
+  .publication-journal {
+    font-size: 11px;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 400px) {
+
+  .nav {
+    gap: 9px;
+  }
+
+  .nav a {
+    font-size: 9px;
+  }
+
+  .hero-image img {
+    height: 340px;
+  }
+
+  .hero-content h1 {
+    font-size: 65px;
+  }
+
+  .publication-intro h1 {
+    font-size: 60px;
+  }
+
+  .publication-heading h2 {
+    font-size: 28px;
+  }
+
+  .publication-title {
+    font-size: 19px;
+  }
+
+}
+
+
+/* =========================================
+   CONTACT PAGE
+========================================= */
+
+.contact-page {
+  max-width: 1150px;
+  margin: 75px auto 120px;
+  padding: 0 6%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: start;
+}
+
+/* Contact introduction */
+
+.contact-intro {
+  padding-top: 15px;
+}
+
+.contact-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #9a8062;
+  margin-bottom: 25px;
+}
+
+.contact-intro h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(70px, 8vw, 105px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -2px;
+  color: #153f36;
+  margin-bottom: 30px;
+}
+
+.contact-intro h1 span {
+  color: #b49a78;
+}
+
+.contact-description {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  line-height: 1.7;
+  color: #68716e;
+  max-width: 430px;
+}
+
+
+/* Contact information */
+
+.contact-content {
+  padding-top: 20px;
+}
+
+.contact-block {
+  padding: 25px 0;
+  border-bottom: 1px solid #e8ece9;
+}
+
+.contact-heading {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #9a8062;
+  margin-bottom: 22px;
+}
+
+
+/* Email */
+
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.contact-detail > i {
+  font-size: 23px;
+  color: #386e5e;
+}
+
+.contact-detail h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-weight: 400;
+  color: #153f36;
+  margin-bottom: 5px;
+}
+
+.contact-detail a {
+  color: #68716e;
+  font-size: 13px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-detail a:hover {
+  color: #a17b50;
+}
+
+
+/* Academic profiles */
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.contact-links a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  color: #38564d;
+  font-size: 13px;
+}
+
+.contact-links a i {
+  width: 20px;
+  font-size: 16px;
+  color: #386e5e;
+}
+
+.contact-links a span {
+  margin-left: auto;
+  color: #a38b6e;
+}
+
+.contact-links a:hover {
+  color: #a17b50;
+  transform: translateX(4px);
+}
+
+
+/* Research tags */
+
+.contact-tags {
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
-.btn-link {
-  display: inline-flex;
+.contact-tags span {
+  font-size: 11px;
+  color: #45685b;
+  background: #f0f4f1;
+  padding: 9px 13px;
+  border-radius: 2px;
+}
+
+
+/* Contact responsive layout */
+
+@media (max-width: 768px) {
+
+  .contact-page {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin: 45px auto 80px;
+  }
+
+  .contact-intro h1 {
+    font-size: 75px;
+  }
+
+  .contact-description {
+    font-size: 20px;
+  }
+
+  .contact-content {
+    padding-top: 0;
+  }
+
+}
+
+@media (max-width: 400px) {
+
+  .contact-intro h1 {
+    font-size: 65px;
+  }
+
+}
+
+
+/* =========================================
+   CURRICULUM VITAE PAGE
+========================================= */
+
+.cv-page {
+  max-width: 1150px;
+  margin: 55px auto 110px;
+  padding: 0 6%;
+}
+
+/* Introduction */
+
+.cv-intro {
+  max-width: 750px;
+  margin-bottom: 85px;
+}
+
+.cv-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #9a8062;
+  margin-bottom: 20px;
+}
+
+.cv-intro h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(65px, 9vw, 100px);
+  font-weight: 300;
+  line-height: 0.95;
+  color: #153f36;
+  margin-bottom: 25px;
+}
+
+.cv-intro h1 span {
+  color: #b49a78;
+}
+
+.cv-description {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  line-height: 1.6;
+  color: #68716e;
+  max-width: 620px;
+}
+
+
+/* CV Sections */
+
+.cv-section-new {
+  margin-bottom: 85px;
+}
+
+.cv-heading {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  color: #fff;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
-  transition: transform 0.12s, opacity 0.12s;
-  box-shadow: 0 2px 6px rgba(15, 20, 30, 0.08);
+  gap: 20px;
+  border-bottom: 1px solid #dce2de;
+  padding-bottom: 20px;
+  margin-bottom: 10px;
 }
 
-.btn-link i {
-  font-size: 16px;
-  width: 18px;
-  text-align: center;
+.cv-heading > span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #a38b6e;
 }
 
-.btn-link:hover {
-  transform: translateY(-2px);
-  opacity: 0.95;
-}
-
-/* Smaller button style for mobile */
-@media (max-width: 520px) {
-  .btn-link {
-    padding: 6px 10px;
-    font-size: 13px;
-  }
+.cv-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 39px;
+  font-weight: 400;
+  color: #153f36;
 }
 
 
-/* ---------- FOOTER ---------- */
-footer {
-  margin-top: 26px;
-  color: var(--muted);
+/* CV Entries */
+
+.cv-entry {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 20px;
+  padding: 25px 0;
+  border-bottom: 1px solid #eeeeeb;
+}
+
+.cv-year {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #a38b6e;
+  padding-top: 5px;
+}
+
+.cv-entry-content h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #263b37;
+  margin-bottom: 6px;
+}
+
+.cv-institution {
   font-size: 13px;
-  text-align: center;
+  line-height: 1.7;
+  color: #68716e;
 }
 
-/* -------- Responsive -------- */
-@media (max-width: 920px) {
-  .hero {
-    min-height: 70vh;
+.cv-detail {
+  font-size: 11px;
+  color: #929a96;
+  margin-top: 5px;
+}
+
+
+/* CV Mobile */
+
+@media (max-width: 768px) {
+
+  .cv-page {
+    margin-top: 40px;
+    padding: 0 6%;
   }
 
-  .hero-photo {
-    width: 90px;
-    height: 90px;
+  .cv-intro {
+    margin-bottom: 55px;
   }
 
-  .hero h1 {
-    font-size: 22px;
+  .cv-intro h1 {
+    font-size: 70px;
   }
 
-  .hero .interests {
-    font-size: 14px;
+  .cv-description {
+    font-size: 19px;
   }
+
+  .cv-section-new {
+    margin-bottom: 65px;
+  }
+
+  .cv-heading h2 {
+    font-size: 32px;
+  }
+
+  .cv-entry {
+    grid-template-columns: 80px 1fr;
+    gap: 12px;
+    padding: 22px 0;
+  }
+
+  .cv-entry-content h3 {
+    font-size: 21px;
+  }
+
+  .cv-institution {
+    font-size: 12px;
+  }
+
+}
+
+@media (max-width: 400px) {
+
+  .cv-intro h1 {
+    font-size: 60px;
+  }
+
+  .cv-heading h2 {
+    font-size: 28px;
+  }
+
+  .cv-entry {
+    grid-template-columns: 65px 1fr;
+    gap: 8px;
+  }
+
+  .cv-entry-content h3 {
+    font-size: 19px;
+  }
+
 }
